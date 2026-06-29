@@ -1,0 +1,12 @@
+{
+  "testRunner": "jasmine",
+  "mutate": [
+    "src/**/*.js"
+  ],
+  "reporters": [
+    "html",
+    "clear-text",
+    "progress"
+  ],
+  "coverageAnalysis": "off"
+}

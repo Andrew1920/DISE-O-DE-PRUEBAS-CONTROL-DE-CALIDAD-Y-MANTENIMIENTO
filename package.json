@@ -1,0 +1,82 @@
+{
+  "name": "hybridjasmine",
+  "version": "1.0.0",
+  "description": "Proyecto Final - HybridJasmine",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "jasmine",
+    "coverage": "nyc --reporter=text --reporter=html jasmine",
+    "integration": "node integration/runner.js",
+    "generator": "node generator/runGenerator.js",
+
+    "mutation": "stryker run",
+
+    "cyclomatic": "node metrics/cyclomatic.js",
+    "performance": "node metrics/performance.js",
+    "flaky": "node metrics/flakyDetector.js",
+    "analysis": "node metrics/coverageAnalysis.js",
+    "metrics": "node metrics/dashboard.js",
+
+    "combinatorial": "node orchestrator/runCombinatorial.js",
+    "risk": "node orchestrator/runRisk.js",
+    "prediction": "node orchestrator/runPrediction.js",
+    "orchestrator": "node orchestrator/orchestrator.js",
+
+    "comparison": "node research/testingComparison.js",
+    "statistics": "node research/statistics.js",
+    "hypothesis": "node research/hypothesis.js",
+    "correlation": "node research/correlation.js",
+
+    "predictive": "node predictive/dashboard.js",
+
+    "research": "npm run comparison && npm run statistics && npm run hypothesis && npm run correlation && npm run predictive",
+
+    "pipeline": "node pipeline/pipeline.js",
+
+    "all": "npm run test && npm run coverage && npm run mutation && npm run metrics && npm run orchestrator && npm run research && npm run pipeline"
+  },
+  "keywords": [
+    "jasmine",
+    "testing",
+    "nyc",
+    "coverage",
+    "stryker",
+    "metrics",
+    "quality",
+    "pipeline",
+    "orchestrator",
+    "research",
+    "predictive"
+  ],
+  "author": "Andres Chavez",
+  "license": "ISC",
+  "devDependencies": {
+    "@stryker-mutator/core": "^9.6.1",
+    "@stryker-mutator/jasmine-runner": "^9.6.1",
+    "jasmine": "^6.3.0",
+    "nyc": "^18.0.0"
+  },
+  "nyc": {
+    "all": true,
+    "include": [
+      "src/**/*.js"
+    ],
+    "exclude": [
+      "spec/**",
+      "mock/**",
+      "generator/**",
+      "integration/**",
+      "metrics/**",
+      "pipeline/**",
+      "orchestrator/**",
+      "research/**",
+      "predictive/**"
+    ],
+    "reporter": [
+      "text",
+      "html"
+    ],
+    "report-dir": "coverage"
+  }
+}
